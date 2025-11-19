@@ -310,6 +310,21 @@ So, please add the following entries to `build.gradle.kts` of the "foo" module f
 
 ```kotlin
 plugins {
+    id("com.google.devtools.ksp")
+}
+
+dependencies {
+    compileOnly("com.google.auto.service:auto-service-annotations:x.x")
+    ksp("dev.zacsweers.autoservice:auto-service-ksp:x.x")
+}
+```
+
+| ℹ️ |
+|:---|
+| KAPT was deprecated,<br> but you can still use like this. |
+
+```kotlin
+plugins {
     id("org.jetbrains.kotlin.kapt")
 }
 
